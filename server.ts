@@ -454,6 +454,7 @@ app.post('/api/aws/epr-manifest/generate', (req: Request, res: Response) => {
     s3_bucket: 'pap-audit-archive-bucket',
     s3_key: s3Key,
     presigned_download_url: downloadUrl,
+    s3_presigned_url: downloadUrl,
     csv_filename: fileName,
     expires_in_seconds: 3600,
     records_count: matchingLots.length,
@@ -463,6 +464,11 @@ app.post('/api/aws/epr-manifest/generate', (req: Request, res: Response) => {
       category_3_mlp_kg: Number(cat3Weight.toFixed(2)),
       category_4_other_kg: Number(cat4Weight.toFixed(2)),
       total_received_kg: Number(totalWeightKg.toFixed(2))
+    },
+    category_breakdown: {
+      'Category I: Rigid': Number(cat1Weight.toFixed(2)),
+      'Category II: Flexible': Number(cat2Weight.toFixed(2)),
+      'Category III: MLP': Number(cat3Weight.toFixed(2))
     },
     message: `CPCB EPR Manifest ${manifestId} generated successfully in /tmp and uploaded to S3.`
   });

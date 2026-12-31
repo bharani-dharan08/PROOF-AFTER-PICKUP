@@ -150,12 +150,13 @@ export const CpcbEprManifestModal: React.FC<CpcbEprManifestModalProps> = ({ isOp
                 </span>
               </div>
 
-              {result.s3_presigned_url && (
+              {(result.s3_presigned_url || result.presigned_download_url) && (
                 <a
-                  href={result.s3_presigned_url}
+                  href={result.s3_presigned_url || result.presigned_download_url}
+                  download={result.csv_filename || 'cpcb_epr_manifest.csv'}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 bg-green-100 text-green-900 font-bold text-xs uppercase tracking-wider rounded-sm transition flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-green-100 text-green-900 font-bold text-xs uppercase tracking-wider rounded-sm transition flex items-center gap-1.5 hover:bg-green-200"
                 >
                   <Download className="w-4 h-4" /> DOWNLOAD CSV REPORT
                 </a>
@@ -163,19 +164,25 @@ export const CpcbEprManifestModal: React.FC<CpcbEprManifestModalProps> = ({ isOp
             </div>
 
             {/* Category Breakdown */}
-            {result.category_breakdown && (
+            {(result.category_breakdown || result.totals_kg) && (
               <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs">
                 <div className="bg-[#162a3f] p-2 rounded-sm border border-[#545b64]">
                   <span className="text-[10px] text-gray-400 block uppercase font-semibold">Category I (Rigid)</span>
-                  <span className="text-white font-bold">{result.category_breakdown['Category I: Rigid'] || 0} kg</span>
+                  <span className="text-white font-bold">
+                    {result.category_breakdown?.['Category I: Rigid'] ?? result.totals_kg?.category_1_rigid_kg ?? 0} kg
+                  </span>
                 </div>
                 <div className="bg-[#162a3f] p-2 rounded-sm border border-[#545b64]">
                   <span className="text-[10px] text-gray-400 block uppercase font-semibold">Category II (Flexible)</span>
-                  <span className="text-white font-bold">{result.category_breakdown['Category II: Flexible'] || 0} kg</span>
+                  <span className="text-white font-bold">
+                    {result.category_breakdown?.['Category II: Flexible'] ?? result.totals_kg?.category_2_flexible_kg ?? 0} kg
+                  </span>
                 </div>
                 <div className="bg-[#162a3f] p-2 rounded-sm border border-[#545b64]">
                   <span className="text-[10px] text-gray-400 block uppercase font-semibold">Category III (MLP)</span>
-                  <span className="text-white font-bold">{result.category_breakdown['Category III: MLP'] || 0} kg</span>
+                  <span className="text-white font-bold">
+                    {result.category_breakdown?.['Category III: MLP'] ?? result.totals_kg?.category_3_mlp_kg ?? 0} kg
+                  </span>
                 </div>
               </div>
             )}

@@ -208,6 +208,7 @@ export interface EprManifestResponse {
   s3_bucket?: string;
   s3_key?: string;
   presigned_download_url?: string;
+  s3_presigned_url?: string;
   csv_filename?: string;
   expires_in_seconds?: number;
   records_count?: number;
@@ -217,6 +218,12 @@ export interface EprManifestResponse {
     category_3_mlp_kg: number;
     category_4_other_kg: number;
     total_received_kg: number;
+  };
+  category_breakdown?: {
+    'Category I: Rigid'?: number;
+    'Category II: Flexible'?: number;
+    'Category III: MLP'?: number;
+    [key: string]: number | undefined;
   };
   error?: string;
   message?: string;
